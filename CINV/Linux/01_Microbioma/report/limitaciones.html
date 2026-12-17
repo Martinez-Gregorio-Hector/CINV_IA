@@ -1,0 +1,25 @@
+
+<section id="limitaciones"><h2>Limitaciones</h2>
+<ul>
+<li><b>Tamaño muestral.</b> 51 pacientes (102 muestras) bastan para detectar diferencias pareadas moderadas, pero limitan la precisión de las métricas de
+clasificación (DE de la AUC entre folds de 0.07–0.09) y la capacidad de distinguir entre algoritmos. No hay una cohorte externa independiente; la CV anidada
+estima el desempeño en pacientes nuevos de la misma población, no su transportabilidad a otros centros, protocolos de extracción o secuenciadores.</li>
+<li><b>Población homogénea.</b> Todos los pacientes son varones de un mismo centro en Corea del Sur; los resultados pueden no generalizar a otras poblaciones.
+La metadata pública no incluye estadio, localización del tumor, antibióticos, dieta ni preparación intestinal, que son factores de confusión conocidos.</li>
+<li><b>Baja biomasa y ADN del hospedero.</b> Una fracción importante de las lecturas no es bacteriana (sin filo asignado o eucariota) y la profundidad bacteriana
+varía entre muestras (una muestra tumoral con 1,283 lecturas bacterianas). No se dispone de controles negativos de extracción ni de PCR, por lo que no fue
+posible aplicar una descontaminación basada en controles (p. ej. <i>decontam</i>).</li>
+<li><b>Resolución del 16S.</b> Las asignaciones a género con V3–V4 son fiables, pero no a especie o cepa: no es posible distinguir, por ejemplo,
+<i>F. nucleatum</i> de otras especies de <i>Fusobacterium</i>, ni detectar factores de virulencia (FadA, colibactina, BFT).</li>
+<li><b>Predicción funcional.</b> PICRUSt2 infiere el contenido génico a partir de genomas de referencia; no mide expresión ni presencia real de genes.
+El NSTI ligeramente mayor en tumor implica predicciones algo menos precisas en ese tejido. Para los KOs sólo se aplicó Wilcoxon pareado CLR.</li>
+<li><b>Métodos diferenciales.</b> LEfSe no modela el pareo ni corrige por FDR; se usó sólo como evidencia de apoyo. ANCOM-BC2 es conservador con efectos
+aleatorios: varios géneros significativos en ANCOM-BC2 no superan su análisis de sensibilidad a pseudoconteos y por eso no se consideran robustos.</li>
+<li><b>Composicionalidad y rarefacción.</b> Las abundancias son relativas; la transformación CLR y ANCOM-BC2 lo abordan, pero no recuperan carga bacteriana
+absoluta. La rarefacción a 3,300 lecturas descarta información en las muestras profundas y excluye una muestra (y su par) de la diversidad.</li>
+<li><b>Interpretación de SHAP.</b> SHAP describe cómo usa cada modelo las variables, no causalidad. Variables correlacionadas (géneros que co-ocurren,
+rutas aportadas por los mismos taxones) se reparten la importancia, y la importancia de una ruta puede reflejar al taxón que la aporta.</li>
+<li><b>Asociación, no causalidad.</b> El diseño transversal no permite saber si los cambios microbianos preceden al tumor o son consecuencia del
+microambiente tumoral.</li>
+</ul>
+</section>

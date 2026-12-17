@@ -1,0 +1,107 @@
+
+<section id="metodos"><h2>Metodología</h2>
+<p>Cada decisión se tomó después de inspeccionar los datos. A continuación se indica qué se hizo, con qué parámetros y por qué. Cuando un método solicitado
+no se ejecutó o se sustituyó, se explica el motivo.</p>
+
+<h3>1. Calidad, preprocesamiento y cuantificación</h3>
+<div class="cards">
+<div><h4>FastQC + MultiQC</h4><p>Perfil de calidad por base, contenido GC, adaptadores y duplicación de las lecturas crudas, agregados en un único informe. Así se descubrió
+la doble codificación de calidad (Q41/Q38), que define los dos lotes de secuenciación.</p></div>
+<div><h4>fastp</h4><p>Detección automática de adaptadores en modo pareado, recorte de colas de baja calidad (media &lt; Q20), recorte de poli-G (químicas de dos colores
+de NovaSeq) y descarte de lecturas &lt; 36 nt. El recorte es moderado porque Salmon tolera bien lecturas parcialmente de baja calidad, y un recorte agresivo sesga la cuantificación.</p></div>
+<div><h4>Salmon (selective alignment) en lugar de STAR/HISAT2 + featureCounts</h4><p>El objetivo es la expresión a nivel de gen. Salmon con <i>decoys</i> del genoma completo
+cuantifica con exactitud comparable a STAR + RSEM: el modelo de mezcla asigna correctamente las lecturas multimapeo entre isoformas, y los decoys evitan falsas
+asignaciones de lecturas intrónicas o intergénicas. Corrige además los sesgos de GC y de secuencia (<code>--gcBias --seqBias</code>), y su coste es mucho menor
+(100 muestras de ~35 M pares). STAR + featureCounts descarta las lecturas multimapeo o las cuenta de forma ambigua, y su BAM solo aportaría valor para análisis que
+aquí no se piden (variantes, splicing, visualización). Por eso no se generaron alineamientos al genoma. El tipo de librería se detectó automáticamente (<code>-l A</code>).</p></div>
+<div><h4>Referencia</h4><p>Genoma hg38 del laboratorio (UCSC, <code>/home/lab13/Reference/human38/hg38.fa</code>) con la anotación GENCODE v49 <i>primary assembly</i>.
+Los nombres de contig se tradujeron a UCSC sin pérdidas. El transcriptoma se extrajo con gffread (509,650 transcritos) y se verificó que fuera idéntico, en secuencia,
+al FASTA oficial de GENCODE. El índice Salmon usa k = 31 y, como decoys, los contigs primarios (sin haplotipos <code>_alt</code>).</p></div>
+</div>
+
+<h3>2. Importación, filtrado y normalización</h3>
+<p><b>tximport</b> agrega los transcritos a gen. Con <i>lengthScaledTPM</i> se obtienen conteos corregidos por longitud efectiva de transcrito, para edgeR, limma y ML;
+DESeq2 usa directamente los conteos estimados con su matriz de offsets de longitud. <b>filterByExpr</b> (edgeR) retiene los genes con suficientes conteos en al menos
+tantas muestras como el grupo más pequeño, lo que reduce la carga de pruebas sin usar la etiqueta de contraste. La normalización es la propia de cada método:
+mediana de razones (DESeq2), TMM (edgeR, limma-voom) y VST ciega al diseño para exploración, visualización, WGCNA y GSVA.</p>
+
+<h3>3. Análisis exploratorio</h3>
+<p>PCA sobre los 500 genes más variables. La asociación de cada PC con las covariables (condición, lote, recurrencia, edad, paciente y métricas técnicas) se mide
+con R² de regresión lineal y FDR. UMAP (métrica coseno sobre 30 PCs) sirve solo para visualizar. Se calcularon además la correlación de Pearson entre muestras y
+el clustering jerárquico (k = 2). La detección de outliers combina la correlación con el propio tejido, la distancia robusta en PCA y las métricas técnicas, con
+criterio conjunto para no excluir muestras por una sola señal. <b>variancePartition</b> estima, con un modelo mixto por gen, cuánta varianza explican tejido,
+paciente, lote, recurrencia y edad.</p>
+
+<h3>4. Expresión diferencial y control de confusores</h3>
+<p>El diseño es <b>pareado</b>: cada paciente aporta tumor y normal. El modelo <code>~ paciente + condición</code> compara cada tumor con su propia mucosa normal
+y elimina toda variación entre pacientes: genética, edad, sexo, recurrencia y, en especial, el <b>lote</b>, que está anidado en el paciente. No hace falta (ni sería
+estimable) añadir el lote como covariable, y no se usa ComBat, que con un diseño pareado solo añadiría ruido. La consistencia entre lotes se verifica repitiendo el
+análisis dentro de cada lote.</p>
+<div class="cards">
+<div><h4>DESeq2</h4><p>Binomial negativa con dispersión compartida por gen y prueba de Wald. Para ordenar y visualizar se aplica la contracción de LFC <b>apeglm</b>,
+que reduce los log2FC ruidosos de genes poco expresados.</p></div>
+<div><h4>edgeR quasi-likelihood</h4><p>Binomial negativa con prueba F de cuasi-verosimilitud y estimación robusta (<code>robust = TRUE</code>). Controla mejor el error tipo I
+que la prueba exacta cuando hay variabilidad gen-específica.</p></div>
+<div><h4>limma-voom</h4><p>Modelo lineal sobre log-CPM con pesos de precisión por observación y eBayes robusto. Es muy estable con muchos pares.</p></div>
+<div><h4>Consenso</h4><p>Gen significativo en los tres métodos (FDR BH &lt; 0.05 y |log2FC| ≥ 1, mismo signo). Exigir acuerdo entre modelos con supuestos distintos
+reduce los falsos positivos dependientes del método.</p></div>
+</div>
+
+<h3>5. Análisis funcional</h3>
+<p><b>ORA</b> (clusterProfiler) por dirección, con el universo de genes filtrados para evitar el sesgo de usar todo el genoma. <b>GSEA</b> (fgsea multinivel) sobre el
+estadístico de Wald de DESeq2: usa todos los genes sin umbral y detecta cambios coordinados pequeños. <b>GSVA</b> y <b>ssGSEA</b> dan puntuaciones por muestra; se
+contrastan con limma pareado, lo que permite visualizar los procesos en cada paciente. Colecciones MSigDB v2026.2: Hallmark, GO BP/MF/CC, KEGG (legacy), Reactome y
+WikiPathways. Para los procesos solicitados (proliferación, apoptosis, ciclo celular, EMT, angiogénesis, metabolismo, inflamación y respuesta inmune) los 50 Hallmark,
+curados y poco redundantes, se agruparon por tema.</p>
+
+<h3>6. Biología de sistemas</h3>
+<div class="cards">
+<div><h4>WGCNA</h4><p>Red de coexpresión <i>firmada</i> (distingue correlación positiva y negativa) con biweight midcorrelation, robusta a outliers, sobre los 5,000 genes
+más variables (VST). Potencia elegida por el criterio de escala libre. La asociación módulo–tejido usa limma pareado sobre el eigengene, no una correlación simple que
+ignore el emparejamiento.</p></div>
+<div><h4>STRING PPI</h4><p>STRING v12, interacciones con puntuación combinada ≥ 700 (alta confianza) entre los 500 DEGs codificantes con mayor estadístico.
+Centralidades: grado, intermediación y vector propio. Comunidades: Louvain.</p></div>
+<div><h4>Factores de transcripción</h4><p>decoupleR (ULM) con regulones DoRothEA de confianza A–C. Infiere la actividad a partir de los genes diana, que es más informativa
+que el ARNm del propio factor (a menudo poco expresado o regulado postraduccionalmente).</p></div>
+</div>
+
+<h3>7. Microambiente tumoral</h3>
+<p>Se usaron xCell, MCP-counter, ESTIMATE, quanTIseq y EPIC sobre TPM. Los métodos son complementarios: xCell y MCP-counter dan puntuaciones de enriquecimiento
+o abundancia relativa, quanTIseq y EPIC estiman fracciones, y ESTIMATE da puntuaciones estromal/inmune y pureza. Se compararon con Wilcoxon pareado y BH dentro de cada
+método. La compatibilidad de xCell 1.1 con GSVA 2.0 requirió sustituir una sola llamada interna por su equivalente actual, sin cambiar el algoritmo.
+<b>CIBERSORTx no se ejecutó</b>: exige registro y token personal; quanTIseq y EPIC cubren el mismo tipo de estimación por deconvolución con firma.</p>
+
+<h3>8. Aprendizaje automático: diseño contra la fuga de información</h3>
+<ul>
+<li><b>Particiones agrupadas por paciente</b> (StratifiedGroupKFold): las dos muestras de un paciente nunca quedan repartidas entre entrenamiento y prueba. Separarlas
+inflaría artificialmente el rendimiento, porque el modelo reconocería al paciente.</li>
+<li><b>Todo el preprocesado dentro del fold</b>: filtro de expresión, selección por varianza, escalado y selección supervisada se ajustan solo con el entrenamiento
+(Pipeline de scikit-learn). La normalización log2(CPM+1) es por muestra y no usa información de otras muestras.</li>
+<li><b>CV anidada</b>: externa de 5 folds × 3 repeticiones para estimar el rendimiento; interna de 3 folds para elegir hiperparámetros. El conjunto de prueba externo nunca
+se usa para elegir nada.</li>
+<li><b>Modelos</b>: LASSO y Elastic Net (regularización L1/L1+L2, adecuados para p ≫ n y con selección de variables), SVM lineal y RBF (con selección ANOVA-F dentro del
+fold), Random Forest (500 árboles; max_features y tamaño mínimo de hoja por CV interna) y XGBoost (profundidad 2–4, tasa de aprendizaje, submuestreo de muestras y genes); ambos no lineales y con selección ANOVA-F dentro del fold. Los pesos de clase son balanceados por precaución,
+aunque las clases están equilibradas.</li>
+<li><b>Controles de sobreajuste</b>: varianza entre folds, validación entre lotes (entrenar en un lote y probar en el otro), prueba de permutación con intercambio de
+etiquetas dentro del paciente y estabilidad de la selección de variables.</li>
+<li><b>Métricas</b>: ROC-AUC, PR-AUC, F1, sensibilidad, especificidad, exactitud balanceada, MCC y matrices de confusión. <b>SHAP</b> se calcula sobre modelos finales,
+solo para interpretación.</li>
+</ul>
+
+<h3>9. Deep learning</h3>
+<p>MLP con dropout, weight decay y parada temprana; autoencoder y VAE no supervisados (latente 16) seguidos de regresión logística; PCA16 + regresión logística como
+referencia. Se usan las mismas particiones externas que en el ML. Con n = 100 no se esperan ventajas de los modelos profundos: se incluyen para comprobarlo
+empíricamente con una comparación justa.</p>
+
+<h3>10. Priorización de biomarcadores</h3>
+<p>La puntuación integrada (media de percentiles) combina cuatro capas independientes en su lógica: DE, ML, red (STRING + WGCNA) y función (leading edge de Hallmarks).
+Esta priorización es descriptiva. Para medir la capacidad predictiva de una firma sin sesgo de selección se valida el <i>procedimiento</i> (selección y puntuación)
+dentro de la CV anidada y entre lotes.</p>
+
+<h3>Estadística y niveles de evidencia</h3>
+<p>Todas las familias de pruebas se corrigen por FDR de Benjamini-Hochberg dentro de cada método o colección. En las secciones interpretativas cada afirmación se marca
+según su nivel de evidencia:
+<span class="ev obs">Observado</span> resultado medido en estos datos con su prueba estadística;
+<span class="ev inf">Inferencia</span> conclusión computacional basada en bases de conocimiento externas (enriquecimiento, deconvolución, redes, actividad de TF);
+<span class="ev hyp">Hipótesis</span> interpretación biológica que requiere validación experimental.</p>
+</section>

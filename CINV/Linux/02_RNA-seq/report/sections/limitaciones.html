@@ -1,0 +1,40 @@
+
+<section id="limitaciones"><h2>Limitaciones</h2>
+<ul>
+<li><b>Recurrencia no analizable.</b> Todos los pacientes recurrentes pertenecen al mismo lote de secuenciación. El efecto de la recurrencia es inseparable del
+efecto técnico, así que no se analizó, aunque el estudio original la tiene como variable de interés.</li>
+<li><b>Metadata incompleta o errónea.</b> El sexo publicado es incorrecto en 20 pacientes; se usó el sexo inferido por expresión. Faltan estadio TNM, localización
+(colon/recto), estado MSI/MSS, mutaciones (<i>KRAS</i>, <i>BRAF</i>, <i>APC</i>), tratamiento neoadyuvante y supervivencia. Por eso no se pueden estudiar subtipos
+(CMS) ni hacer análisis pronósticos.</li>
+<li><b>Tejido «normal» adyacente.</b> La mucosa adyacente al tumor no es tejido sano: puede tener efecto de campo e infiltración inflamatoria. Los cambios descritos
+son relativos a ese tejido.</li>
+<li><b>Datos bulk.</b> La expresión es la mezcla de epitelio, estroma e infiltrado inmune, y la composición celular difiere mucho entre tumor y normal. Parte de los
+DEGs reflejan cambios de composición y no de regulación dentro de un tipo celular. La deconvolución es una estimación basada en firmas de referencia que no se
+validaron en este tejido. Las puntuaciones de xCell y MCP-counter no son fracciones absolutas.</li>
+<li><b>Métodos sustituidos o no ejecutados.</b>
+  <ul>
+  <li>No se generaron alineamientos genómicos (STAR/HISAT2) ni conteos con featureCounts: la cuantificación con Salmon con decoys es adecuada para expresión génica,
+  pero no permite analizar splicing, variantes ni fusiones.</li>
+  <li>CIBERSORTx no se ejecutó porque requiere registro y token; quanTIseq y EPIC cubren el mismo tipo de estimación.</li>
+  <li>xCell 1.1 se adaptó a la API de GSVA 2.0 sustituyendo una única llamada por su equivalente. immunedeconv informa 39 de los 64 tipos de xCell (los que tienen
+  correspondencia en su nomenclatura).</li>
+  </ul></li>
+<li><b>WGCNA.</b> El ajuste a escala libre no alcanzó R² = 0.8 porque un único factor (el tejido) domina la correlación entre genes. Se usó la potencia por
+defecto recomendada (β = 12). Los dos módulos mayores son, en esencia, «genes altos en tumor» y «genes altos en normal», y los módulos pequeños son más
+informativos sobre procesos específicos.</li>
+<li><b>Red PPI y regulones.</b> STRING y DoRothEA son bases de conocimiento curadas, con sesgo hacia genes muy estudiados. Las interacciones y la actividad de los
+factores de transcripción son inferencias, no mediciones en estas muestras.</li>
+<li><b>Machine learning.</b>
+  <ul>
+  <li>El techo de AUC = 1.0 impide comparar modelos o hiperparámetros por rendimiento.</li>
+  <li>La prueba de permutación (50 permutaciones) solo puede dar p ≥ 0.020.</li>
+  <li>Los modelos no se validaron en una cohorte externa (por ejemplo, TCGA o GEO). La validación entre lotes es interna al estudio, aunque técnicamente
+  independiente.</li>
+  <li>Las ventajas de los modelos profundos no pueden evaluarse con n = 100.</li>
+  </ul></li>
+<li><b>Biomarcadores.</b> La puntuación integrada es descriptiva, porque usa todas las muestras. Solo el <i>procedimiento</i> de firma se validó fuera de muestra.
+Los candidatos requieren confirmación a nivel de proteína (IHC) y en cohortes independientes.</li>
+<li><b>Reproducibilidad numérica.</b> fgsea multinivel, GSVA paralelo y el entrenamiento de redes con varios hilos pueden introducir diferencias mínimas de punto
+flotante entre ejecuciones, que no afectan a las conclusiones.</li>
+</ul>
+</section>

@@ -1,0 +1,32 @@
+
+<section id="resumen"><h2>Resumen</h2>
+<p>Se reanalizaron los 100 experimentos RNA-seq del proyecto SRP326567: 50 pacientes con cáncer colorrectal, con tumor y mucosa normal adyacente de cada uno
+(Samsung Medical Center, Seúl; Kangwon National University). Las lecturas se cuantificaron con Salmon contra GENCODE v49 sobre el genoma hg38 del laboratorio.
+Todas las comparaciones respetan el emparejamiento por paciente y todas las familias de pruebas se corrigieron por FDR de Benjamini-Hochberg.</p>
+<ul class="keys">
+<li><b>Calidad y diseño.</b> Las 100 muestras pasaron el control de calidad (mapeo mediano 90.8%). Ninguna cumplió el criterio de outlier.
+Se descubrieron dos lotes de secuenciación (codificación de calidad Q41/Q38) anidados en el paciente y balanceados entre tejidos. También se detectó un error en
+la metadata pública: 20 de los 50 pacientes registrados como varones son mujeres según <i>XIST</i> y los genes del cromosoma Y, con concordancia perfecta
+entre las dos muestras de cada paciente.</li>
+<li><b>Efecto del tejido dominante.</b> El PC1 (59% de la varianza) separa tumor de normal (R² = 0.96), y el clustering no supervisado reproduce la etiqueta en el
+100% de las muestras.</li>
+<li><b>Expresión diferencial.</b> 4,496 genes significativos y concordantes en DESeq2, edgeR y limma-voom (1,823 más expresados en tumor y 2,673 en normal).
+El efecto se replica entre lotes independientes (ρ = 0.96 entre los log2FC; el 100% de los genes de consenso conserva el signo).</li>
+<li><b>Programas biológicos.</b> En el tumor aumentan proliferación (E2F, G2M, MYC), biogénesis de ribosomas, mTORC1, respuesta a proteínas mal plegadas, EMT,
+angiogénesis, glucólisis y la vía Wnt/β-catenina. En el tumor disminuyen el metabolismo de ácidos grasos, ácidos biliares y xenobióticos, la fosforilación
+oxidativa y los programas de diferenciación del colonocito (anhidrasas carbónicas, <i>GUCA2B</i>, <i>CLCA4</i>, <i>MS4A12</i>).</li>
+<li><b>Regulación inferida.</b> Aumenta la actividad de TCF7L2/LEF1 (Wnt), MYC, FOXM1 y E2F, y cae la de FOXO1/3, CDX2, HNF1B y RXRA. La red PPI de los DEGs tiene
+como hubs principales proteínas de biogénesis ribosomal (DKC1, NOP58, GTPBP4) y CD44.</li>
+<li><b>Microambiente.</b> Todos los métodos de deconvolución que estiman cada población coinciden en tres cambios en el tumor:
+menos linfocitos B y células plasmáticas (4 de 4 métodos), más fibroblastos asociados al cáncer (3 de 3) y menos linfocitos T CD8+ (4 de 4).
+ESTIMATE da una puntuación inmune menor y una estromal mayor en el tumor.</li>
+<li><b>Clasificación.</b> Todos los modelos, tanto de ML como de deep learning, distinguen tumor de normal con ROC-AUC ≈ 1.0 en validación cruzada anidada agrupada
+por paciente y entre lotes. La prueba de permutación descarta un artefacto. La tarea es fácil porque el contraste es extremo. Lo informativo son los genes en que
+se apoyan los modelos y su estabilidad, no el AUC.</li>
+<li><b>Biomarcadores.</b> La priorización integrada (DE + ML + red + función) destaca <i>CA2</i>, <i>CA1</i>, <i>TRIB3</i>, <i>TIMP1</i>, <i>INHBA</i>,
+<i>TNFRSF12A</i>, <i>TGFBI</i> y <i>COL11A1</i>. Una firma de 10 genes construida por un procedimiento validado fuera de muestra clasifica perfectamente en pacientes
+no vistos. <i>CDH3</i>, <i>CA1</i>, <i>GUCA2B</i> y <i>TMIGD1</i> se seleccionan en todos los folds.</li>
+</ul>
+<p class="muted">Niveles de evidencia usados en las secciones interpretativas: <span class="ev obs">Observado</span> medido en estos datos;
+<span class="ev inf">Inferencia</span> derivado de bases de conocimiento; <span class="ev hyp">Hipótesis</span> requiere validación experimental.</p>
+</section>

@@ -1,0 +1,27 @@
+
+<section id="conclusiones"><h2>Conclusiones</h2>
+<ol>
+<li><b>El tejido tumoral alberga una comunidad menos diversa.</b> La riqueza, la uniformidad y la diversidad filogenética son menores en el tumor que en la
+mucosa normal del mismo paciente (Shannon, Simpson, Chao1 y Faith PD; Wilcoxon pareado y modelo mixto, q &lt; 0.05 en todas).</li>
+<li><b>La composición cambia de forma consistente pero modesta.</b> El tejido explica entre 1.3% y 6.2% de la variación (PERMANOVA pareada, q = 0.0001);
+la identidad del paciente sigue siendo el principal determinante de la comunidad, y el tumor además es más heterogéneo entre pacientes (PERMDISP).</li>
+<li><b>La firma tumoral es una expansión de patobiontes orales.</b> <i>Fusobacterium</i>, <i>Campylobacter</i>, <i>Selenomonas</i>, <i>Leptotrichia</i> y
+<i>Centipeda</i> aumentan en el tumor de forma concordante en varios métodos; <i>Fusobacterium</i>, <i>Campylobacter</i> y <i>Selenomonas</i> lo hacen en los tres
+y además son los predictores más influyentes de los clasificadores. Esto reproduce, en una cohorte coreana, la asociación entre CRC y bacterias de origen
+oral descrita en otras poblaciones.</li>
+<li><b>La mucosa normal conserva comensales productores de ácidos grasos de cadena corta.</b> 21 géneros, sobre todo Lachnospiraceae
+(<i>Anaerobutyricum</i>, <i>Blautia</i>, <i>Dorea</i>, <i>Coprococcus</i>, <i>Mediterraneibacter</i>) además de <i>Faecalibacterium</i> y <i>Parabacteroides</i>,
+están reducidos en el tumor.</li>
+<li><b>El cambio funcional inferido acompaña al taxonómico.</b> El tumor se enriquece en la fermentación de aminoácidos por reacción de Stickland,
+correlacionada con <i>Fusobacterium</i>, y pierde rutas de fermentación de carbohidratos de la dieta y del moco (ramnosa, fucosa, almidón, galactarato).
+Al ser predicciones de PICRUSt2, son hipótesis para confirmar con metagenómica o metatranscriptómica.</li>
+<li><b>El microbioma distingue tumor de tejido normal con exactitud moderada.</b> Con validación anidada agrupada por paciente, los modelos alcanzan AUC
+0.77–0.83 (exactitud balanceada ≈ 0.69–0.75), siempre muy por encima del nulo por permutación (AUC ≈ 0.50, p = 0.0099). El mejor modelo fue
+Random Forest con géneros + rutas (AUC 0.829), pero no difiere significativamente de los demás (q ≥ 0.47); un modelo de géneros más simple
+(XGBoost, AUC 0.826, o LASSO, AUC 0.807) ofrece prácticamente el mismo desempeño. Añadir funciones inferidas no mejora la clasificación respecto a los
+géneros solos, lo que es esperable porque las funciones de PICRUSt2 se derivan de esos mismos taxones.</li>
+<li><b>Lectura práctica.</b> Estos clasificadores comparan tejido tumoral con tejido normal adyacente del mismo paciente; no son pruebas diagnósticas
+de cribado (que requerirían heces y controles sanos). Su valor es mostrar, con validación libre de leakage, que la firma microbiana del tumor es
+reproducible entre pacientes y está dominada por un grupo pequeño y biológicamente coherente de taxones.</li>
+</ol>
+</section>

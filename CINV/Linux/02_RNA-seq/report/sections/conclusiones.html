@@ -1,0 +1,23 @@
+
+<section id="conclusiones"><h2>Conclusiones</h2>
+<ol>
+<li><span class="ev obs">Observado</span> Las 100 muestras RNA-seq de SRP326567 tienen buena calidad (mapeo mediano 90.8%; ningún outlier). El contraste tumor vs mucosa
+normal domina el transcriptoma: 4,496 genes cambian de forma concordante en tres métodos con el diseño pareado, y el resultado se replica en dos lotes de
+secuenciación independientes.</li>
+<li><span class="ev obs">Observado</span> En el tumor aumentan los programas de proliferación (E2F, G2M, MYC), biogénesis ribosomal, mTORC1/UPR, Wnt, EMT,
+angiogénesis y glucólisis. Disminuyen la diferenciación del colonocito y el metabolismo oxidativo de lípidos, ácidos biliares y xenobióticos.</li>
+<li><span class="ev inf">Inferencia</span> Los reguladores con mayor cambio de actividad son TCF7L2/LEF1, MYC, FOXM1 y E2F (aumentados) y FOXO1/3, CDX2 y HNF1B
+(reducidos). El microambiente tumoral tiene más fibroblastos asociados al cáncer y menos linfocitos B, células plasmáticas y T CD8+.</li>
+<li><span class="ev obs">Observado</span> Tumor y normal se clasifican sin error en validación cruzada anidada por paciente y entre lotes, con todos los modelos
+(lineales, de árbol, SVM y deep learning). La tarea es trivial para este contraste. Un modelo LASSO de unos 17 genes basta, y los modelos profundos no aportan
+ventaja.</li>
+<li><span class="ev obs">Observado</span> Los biomarcadores con mayor soporte integrado son <i>CA2</i>, <i>TRIB3</i>, <i>TIMP1</i>, <i>INHBA</i>, <i>RIPK2</i>,
+<i>TNFRSF12A</i>, <i>TGFBI</i>, <i>CA1</i> y <i>COL11A1</i>. Los más estables en la selección fuera de muestra son <i>CDH3</i>, <i>CA1</i>, <i>GUCA2B</i> y
+<i>TMIGD1</i>.</li>
+<li><span class="ev hyp">Hipótesis</span> El conjunto de resultados describe un tumor con proliferación anabólica dirigida por Wnt/MYC, que pierde el metabolismo
+oxidativo propio del colonocito y queda rodeado de un estroma reactivo con una respuesta inmune adaptativa empobrecida. Los mediadores tumor–estroma propuestos
+(<i>INHBA</i>, <i>TNFRSF12A</i>, <i>TIMP1</i>) y el eje MYC–biogénesis ribosomal son los candidatos más claros para validación funcional.</li>
+<li><span class="ev obs">Observado</span> La metadata pública contiene un error de sexo en 20 de 50 pacientes, y el lote de secuenciación está confundido con la
+recurrencia. Ambos hallazgos condicionan cualquier reutilización de estos datos.</li>
+</ol>
+</section>

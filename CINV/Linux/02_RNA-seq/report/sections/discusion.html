@@ -1,0 +1,49 @@
+
+<section id="discusion"><h2>Discusión</h2>
+<h3>Solidez de la señal Tumor vs Normal</h3>
+<p>El contraste entre tumor y mucosa normal es el efecto dominante del transcriptoma. Explica el PC1 (59% de la varianza), la mediana de varianza por gen
+atribuible al tejido es el 34% (frente a menos del 3% del paciente, el lote, la edad o el sexo) y se recupera sin supervisión en todas las muestras. Varios controles
+indican que este resultado no es un artefacto:</p>
+<ul>
+<li>Tres métodos de expresión diferencial con supuestos distintos coinciden en el 86% de la unión de sus genes significativos, con log2FC prácticamente idénticos (ρ ≥ 0.994).</li>
+<li>El análisis independiente en cada lote de secuenciación reproduce los genes de consenso con el mismo signo en el 100% de los casos.</li>
+<li>Los genes más diferenciales coinciden con marcadores ampliamente descritos del CRC frente a mucosa: inducción de <i>FOXQ1</i>, <i>CDH3</i>, <i>MMP7</i>,
+<i>CLDN1</i>, <i>INHBA</i>, <i>COL11A1</i> y <i>KRT80</i>, y pérdida de <i>CA1</i>, <i>GUCA2B</i>, <i>CLCA4</i>, <i>ZG16</i> y <i>MS4A12</i>.</li>
+</ul>
+
+<h3>Por qué el rendimiento predictivo es perfecto, y qué significa</h3>
+<p>Todos los clasificadores (lineales, de árbol, SVM y redes neuronales) alcanzan ROC-AUC ≈ 1.0. Se verificó que no es fuga de información:</p>
+<ul>
+<li>las particiones agrupan por paciente;</li>
+<li>todo el preprocesado se ajusta dentro del fold;</li>
+<li>el resultado se mantiene al entrenar en un lote y probar en el otro;</li>
+<li>con las etiquetas permutadas dentro de cada paciente el AUC cae a 0.51 ± 0.07.</li>
+</ul>
+<p>La prueba con 50 permutaciones da p = 0.020, que es el mínimo alcanzable con ese número (1/51). El techo de rendimiento refleja la facilidad de la tarea:
+372 genes separan por sí solos ambos tejidos con AUC ≥ 0.99 (88 con AUC = 1).</p>
+<p>En consecuencia:</p>
+<ol>
+<li>No pueden ordenarse los modelos por rendimiento, porque todos son equivalentes. Para este problema el más sencillo (LASSO, unos 17 genes por modelo) es
+preferible por parsimonia.</li>
+<li>Deep learning (MLP, autoencoder, VAE) no aporta nada frente a PCA + regresión logística. Es lo esperado con n = 100 y una frontera lineal.</li>
+<li>El valor de esta fase está en la interpretabilidad (SHAP) y en la estabilidad de la selección. La utilidad clínica real de un clasificador tumor/normal es
+limitada: en la práctica, la pregunta relevante sería diagnóstica (biopsia ambigua, displasia) o pronóstica, y no se puede abordar con estos datos.</li>
+</ol>
+
+<h3>Aspectos del diseño descubiertos en los datos</h3>
+<p><b>Lote.</b> La codificación de calidad revela dos tandas de secuenciación. El lote está anidado en el paciente y balanceado entre tejidos, así que el diseño
+pareado lo elimina del contraste. La variancePartition le atribuye una mediana de varianza próxima a cero. Pero está totalmente confundido con la recurrencia,
+de modo que cualquier análisis «recurrente vs no recurrente» con estos datos sería inválido. Por eso no se hizo.</p>
+<p><b>Sexo.</b> La metadata de SRA declara a los 50 pacientes como varones, pero 20 son mujeres sin ambigüedad: <i>XIST</i> alto y genes de chrY sin expresión
+en las dos muestras de cada uno. El sexo explica el 43% de la varianza del PC2. El error no afecta a los contrastes pareados, pero sí afectaría a cualquier
+reutilización de la metadata (por ejemplo, metaanálisis o modelos que incluyan el sexo). Conviene notificarlo a los depositantes.</p>
+<p><b>Calidad de librería.</b> Dos muestras tienen una fracción alta de lecturas asignadas a secuencias señuelo, es decir, intrónicas o intergénicas: 41% en
+SRR15039694 y 32% en SRR15039685. Por eso su tasa de mapeo es menor (58% y 68%). Probablemente se deba a ARN pre-mensajero o a ADN genómico residual. Ninguna
+se comporta como outlier en expresión y se conservaron para no romper sus pares.</p>
+
+<h3>Comparación con el conocimiento previo</h3>
+<p>Los programas observados (proliferación dirigida por MYC/E2F, activación Wnt, pérdida de diferenciación del colonocito, cambio metabólico de la β-oxidación
+hacia la glucólisis, estroma reactivo con CAF y empobrecimiento de células B y plasmáticas) reproducen lo descrito en grandes series como TCGA COAD/READ. Esto da
+validez externa al flujo. Este análisis añade el control explícito del emparejamiento, la confirmación entre lotes independientes y una priorización de
+biomarcadores que combina evidencias de distinta naturaleza.</p>
+</section>

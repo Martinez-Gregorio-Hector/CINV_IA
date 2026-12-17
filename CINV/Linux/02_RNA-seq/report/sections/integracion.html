@@ -1,0 +1,68 @@
+
+<section id="integracion"><h2>Integración biológica</h2>
+<p>Las capas de análisis son en buena parte independientes en su lógica y sus fuentes: genes individuales, conjuntos curados, coexpresión, interacciones físicas,
+regulones de factores de transcripción, firmas celulares y modelos predictivos. Por eso se integran por temas. En cada tema se distingue lo
+<span class="ev obs">Observado</span> en estos datos, la <span class="ev inf">Inferencia</span> computacional y la <span class="ev hyp">Hipótesis</span> biológica.</p>
+
+<h3>1. Proliferación, ciclo celular y biosíntesis</h3>
+<p><span class="ev obs">Observado</span> Los Hallmarks E2F targets, G2M checkpoint, MYC targets V1/V2 y DNA repair son los conjuntos más enriquecidos en tumor en GSEA
+(NES 2.3–3.6) y en GSVA pareado. El módulo WGCNA <i>blue</i> (1,179 genes, enriquecido en E2F targets) es casi un marcador del tumor (r = 0.97). Entre los
+genes de consenso más inducidos están <i>MTHFD1L</i> (metabolismo de un carbono), <i>ETV4</i> y <i>LRP8</i>. En la red STRING de los DEGs, los nodos más
+centrales son proteínas de procesamiento de ARNr y biogénesis ribosomal (DKC1, NOP58, GTPBP4, NIFK, BYSL, UTP14A, HEATR1). En consonancia, GO BP y Reactome
+muestran «ribosome biogenesis» y «rRNA processing» entre los términos con mayor NES.</p>
+<p><span class="ev inf">Inferencia</span> La actividad de MYC, FOXM1 y E2F (DoRothEA) aumenta en tumor y concuerda con la subida del ARNm de <i>MYC</i> y <i>FOXM1</i>.
+La activación coordinada de mTORC1 y de la respuesta a proteínas mal plegadas (UPR) es coherente con un programa anabólico dirigido por MYC.</p>
+<p><span class="ev hyp">Hipótesis</span> El eje MYC → biogénesis ribosomal sería un nodo de dependencia del tumor. Inhibidores de la Pol I o de mTORC1 podrían
+explorarse en modelos derivados de estos tumores.</p>
+
+<h3>2. Señalización Wnt y pérdida de diferenciación</h3>
+<p><span class="ev obs">Observado</span> El Hallmark Wnt/β-catenina está aumentado en tumor (GSVA t = 6.4). <i>LEF1</i> está entre los factores con mayor aumento de
+ARNm (log2FC ≈ 2.2). Al mismo tiempo, en tumor caen con fuerza los marcadores del colonocito diferenciado y de las células BEST4<sup>+</sup>:
+<i>CA1</i>, <i>CA2</i>, <i>CA7</i>, <i>GUCA2B</i>, <i>BEST4</i>, <i>OTOP2</i>, <i>CLCA4</i>, <i>MS4A12</i>, <i>ZG16</i> y <i>SLC4A4</i>.</p>
+<p><span class="ev inf">Inferencia</span> La actividad de TCF7L2/LEF1 es la que más aumenta de entre los 252 factores evaluados. La de CDX2, HNF1B, RXRA y FOXO1/3
+(diferenciación intestinal, metabolismo y quiescencia) disminuye. El ARNm de <i>TCF7L2</i> baja ligeramente. Esto ilustra que la actividad inferida refleja la
+señalización y no la abundancia del factor, algo esperable si la activación procede de β-catenina estabilizada.</p>
+<p><span class="ev hyp">Hipótesis</span> Es compatible con la activación constitutiva de Wnt típica del CRC (mutaciones en <i>APC</i>/<i>CTNNB1</i>). Sin datos de
+mutaciones no puede afirmarse para cada paciente.</p>
+
+<h3>3. Remodelación metabólica</h3>
+<p><span class="ev obs">Observado</span> En tumor aumentan glucólisis y homeostasis del colesterol. Disminuyen el metabolismo de ácidos grasos (incluida la
+β-oxidación), ácidos biliares, xenobióticos y hemo, la adipogénesis y la fosforilación oxidativa (concordancia entre GSEA, GSVA y ssGSEA). En la mucosa normal
+predominan genes de oxidación de ácidos grasos de cadena corta y de transporte (<i>ACADS</i>, <i>ETFDH</i>, <i>CD36</i>, <i>ABCA8</i>, <i>SLC30A10</i>) y las
+metalotioneínas (<i>MT1M</i>, <i>MT1F</i>; GO «response to zinc ion»).</p>
+<p><span class="ev hyp">Hipótesis</span> El colonocito normal obtiene energía sobre todo del butirato luminal por β-oxidación mitocondrial. Su sustitución por un
+fenotipo glucolítico (efecto Warburg) es una explicación coherente del patrón y es compatible con el cambio del microbioma descrito en el análisis de amplicones
+del mismo proyecto, donde los productores de butirato disminuyen en el tumor. Ambos análisis se hicieron por separado y aquí no se correlacionan muestra a muestra.</p>
+
+<h3>4. EMT, matriz extracelular, angiogénesis y estroma</h3>
+<p><span class="ev obs">Observado</span> EMT (GSVA t = 11.8) y angiogénesis (t = 14.1) están entre los temas más aumentados en tumor. Los genes de matriz y
+remodelado están entre los más inducidos: <i>COL11A1</i>, <i>COL10A1</i>, <i>CTHRC1</i>, <i>INHBA</i>, <i>FAP</i>, <i>MMP7</i>, <i>TIMP1</i> y <i>TGFBI</i>.
+El módulo WGCNA <i>brown</i> se enriquece en EMT y se asocia al tumor.</p>
+<p><span class="ev inf">Inferencia</span> MCP-counter, EPIC y xCell estiman más fibroblastos asociados al cáncer (CAF) en el tumor, y ESTIMATE da una mayor
+puntuación estromal. La señal de EMT procedería, al menos en parte, del estroma reactivo y no solo de células epiteliales en transición.
+<i>COL11A1</i>, <i>CTHRC1</i> y <i>FAP</i> son marcadores establecidos de CAF.</p>
+<p><span class="ev hyp">Hipótesis</span> <i>INHBA</i> (activina A), <i>TNFRSF12A</i> (Fn14) y <i>TIMP1</i> serían mediadores de la comunicación tumor–estroma,
+candidatos para estudiar mediante tinción espacial (IHC/RNAscope) para localizar su origen celular.</p>
+
+<h3>5. Inflamación e inmunidad</h3>
+<p><span class="ev obs">Observado</span> La señalización TNFα/NF-κB, la respuesta a interferón α (GSEA y GSVA) y la respuesta inflamatoria (solo GSEA) aumentan en tumor, mientras que
+IL6/JAK/STAT3, complemento, interferón γ y rechazo de aloinjerto no cambian. Lo más llamativo es la caída masiva de genes de inmunoglobulina en el tumor: 111 genes
+<i>IG_V</i> y 10 <i>IG_C</i> entre los DEGs de consenso. Reactome confirma la caída de la señalización del receptor de células B.</p>
+<p><span class="ev inf">Inferencia</span> Todos los métodos de deconvolución que las estiman indican menos células B y plasmáticas en el tumor, así como menos
+linfocitos T CD8+, neutrófilos y células NK (MCP-counter). quanTIseq estima más Treg. La puntuación inmune de ESTIMATE disminuye. En cuanto al tejido de
+referencia, la mucosa normal contiene folículos linfoides y abundantes células plasmáticas productoras de IgA.</p>
+<p><span class="ev hyp">Hipótesis</span> El patrón (inflamación de tipo innato con menos efectores adaptativos y más Treg) es compatible con un microambiente
+inmunosuprimido, propio de la mayoría de los CRC con estabilidad de microsatélites. El estado MSI/MSS no está disponible y debería verificarse.</p>
+
+<h3>6. Apoptosis</h3>
+<p><span class="ev obs">Observado</span> Las vías p53 y apoptosis aumentan moderadamente en GSVA (t = 4.5 y 3.5), sin significación en GSEA. <i>PDCD4</i>, supresor
+de la traducción y proapoptótico, disminuye en tumor y está entre los biomarcadores priorizados.</p>
+<p><span class="ev hyp">Hipótesis</span> El aumento modesto de los programas apoptóticos refleja probablemente el estrés replicativo y no una mayor muerte celular
+neta. No se puede distinguir sin medidas directas, como TUNEL o caspasa-3 activa.</p>
+
+<h3>7. Coherencia entre capas</h3>
+<p><span class="ev obs">Observado</span> Los genes en que se apoyan los clasificadores (SHAP y frecuencia de selección) son los mismos que dominan la expresión
+diferencial y el leading edge de los Hallmarks: <i>GUCA2B</i>, <i>TMIGD1</i>, <i>CA1</i>, <i>OTOP2</i>, <i>BEST4</i>, <i>SLC30A10</i> y <i>CDH3</i>. La firma
+integrada combina marcadores de pérdida de diferenciación (<i>CA1</i>, <i>CA2</i>), metabolismo (<i>ETFDH</i>, <i>CD36</i>, <i>SLC30A10</i>), estrés
+(<i>TRIB3</i>, de la respuesta a estrés del retículo / ATF4) y estroma (<i>TIMP1</i>, <i>INHBA</i>), y funciona igual en ambos lotes.</p>
+</section>
